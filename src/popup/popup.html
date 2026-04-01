@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SheetSync</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <p class="popup__eyebrow">SheetSync</p>
+        <h1>Google Sheets Setup</h1>
+      </header>
+
+      <section class="popup__card">
+        <div class="popup__row">
+          <div class="popup__stack popup__stack--compact popup__stack--grow">
+            <h2>Google</h2>
+            <p id="auth-status" class="popup__hint">Checking connection...</p>
+            <p id="auth-email" class="popup__account" hidden></p>
+          </div>
+          <div class="popup__actions">
+            <button id="connect-button" class="button button--primary" type="button">
+              Connect Google
+            </button>
+            <button id="disconnect-button" class="button button--ghost" type="button">
+              Disconnect
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="popup__card">
+        <label class="popup__label" for="spreadsheet-url">Spreadsheet URL</label>
+        <div id="spreadsheet-connected" class="popup__stack" hidden>
+          <div class="popup__readonly">
+            <p class="popup__readonly-label">Active spreadsheet</p>
+            <a
+              id="spreadsheet-link"
+              class="popup__readonly-value"
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+            ></a>
+            <p id="spreadsheet-link-meta" class="popup__readonly-meta"></p>
+          </div>
+          <div class="popup__inline-actions">
+            <button id="change-sheet-button" class="button button--primary" type="button">
+              Change
+            </button>
+            <button id="disconnect-sheet-button" class="button button--ghost" type="button">
+              Disconnect
+            </button>
+          </div>
+        </div>
+        <div id="spreadsheet-editor" class="popup__stack" hidden>
+          <input
+            id="spreadsheet-url"
+            class="popup__input"
+            type="url"
+            placeholder="https://docs.google.com/spreadsheets/d/..."
+          />
+          <div class="popup__inline-actions">
+            <button id="save-button" class="button button--primary" type="button">
+              Save Spreadsheet
+            </button>
+            <button id="cancel-change-button" class="button button--ghost" type="button" hidden>
+              Cancel
+            </button>
+          </div>
+        </div>
+        <p class="popup__hint">
+          The extension will create or normalize a sheet tab named
+          <strong>LinkedIn Export</strong>.
+        </p>
+      </section>
+
+      <p id="message" class="popup__message" role="status" aria-live="polite"></p>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

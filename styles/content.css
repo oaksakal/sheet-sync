@@ -1,0 +1,100 @@
+.sheet-sync-inline {
+  margin-top: 14px;
+  display: flex;
+}
+
+.sheet-sync-toolbar {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  z-index: 2147483000;
+  padding: 10px;
+  border: 1px solid #efd6c2;
+  border-radius: 6px;
+  background: #fffdfb;
+  box-shadow: 0 12px 28px rgba(111, 62, 24, 0.12);
+}
+
+.sheet-sync-button {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font: 700 14px/1 "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: #fff8f3;
+  background: #e07325;
+  box-shadow: 0 8px 16px rgba(224, 115, 37, 0.22);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.sheet-sync-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.sheet-sync-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sheet-sync-button--toolbar {
+  min-width: 170px;
+}
+
+.sheet-sync-toast-root {
+  position: fixed;
+  right: 24px;
+  top: 24px;
+  z-index: 2147483001;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.sheet-sync-toast {
+  min-width: 220px;
+  max-width: 320px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  color: #5c3a1b;
+  background: #fff6ed;
+  border: 1px solid #efd6c2;
+  box-shadow: 0 14px 34px rgba(111, 62, 24, 0.12);
+  font: 600 13px/1.4 "IBM Plex Sans", "Segoe UI", sans-serif;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.sheet-sync-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sheet-sync-toast--error {
+  color: #b45309;
+  border-color: #f1c9a7;
+}
+
+@media (max-width: 900px) {
+  .sheet-sync-toolbar {
+    right: 16px;
+    left: 16px;
+    bottom: 16px;
+  }
+
+  .sheet-sync-button--toolbar {
+    width: 100%;
+  }
+
+  .sheet-sync-toast-root {
+    right: 16px;
+    left: 16px;
+    top: 16px;
+  }
+}
